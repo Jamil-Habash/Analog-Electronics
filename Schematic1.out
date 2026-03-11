@@ -1,0 +1,298 @@
+
+**** 12/28/24 18:59:57 *********** Evaluation PSpice (Nov 1999) **************
+
+ * C:\Users\OC\Desktop\electro\project\Schematic1.sch
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+* Schematics Version 9.1 - Web Update 1
+* Sat Dec 28 18:59:57 2024
+
+
+
+** Analysis setup **
+.OP 
+
+
+* From [PSPICE NETLIST] section of pspiceev.ini:
+.lib "nom.lib"
+
+.INC "Schematic1.net"
+
+**** INCLUDING Schematic1.net ****
+* Schematics Netlist *
+
+
+
+R_R2         VC $N_0001  150  
+V_V1         +9v 0 9V
+R_R3         VD $N_0002  150  
+X_U3         VA VB +9v 0 VC uA741
+X_U4         VB VA +9v 0 VD uA741
+RT_R5         0 0 {(10K*(1-0.465))+.001}
+RB_R5        0 VA {(10K*0.465)+.001}
+D_D2         $N_0001 0 D1N4002 
+D_D1         $N_0002 0 D1N4002 
+R_R9         VA +9v  600  
+RT_R4         0 VB {(10K*(1-0.6))+.001}
+RB_R4        VB +9v {(10K*0.6)+.001}
+
+**** RESUMING Schematic1.cir ****
+.INC "Schematic1.als"
+
+
+
+**** INCLUDING Schematic1.als ****
+* Schematics Aliases *
+
+.ALIASES
+R_R2            R2(1=VC 2=$N_0001 )
+V_V1            V1(+=+9v -=0 )
+R_R3            R3(1=VD 2=$N_0002 )
+X_U3            U3(+=VA -=VB V+=+9v V-=0 OUT=VC )
+X_U4            U4(+=VB -=VA V+=+9v V-=0 OUT=VD )
+RT_R5            R5(1=0 t=0 )
+RB_R5           R5(t=0 2=VA )
+D_D2            D2(1=$N_0001 2=0 )
+D_D1            D1(1=$N_0002 2=0 )
+R_R9            R9(1=VA 2=+9v )
+RT_R4            R4(1=0 t=VB )
+RB_R4           R4(t=VB 2=+9v )
+_    _(VC=VC)
+_    _(VD=VD)
+_    _(VA=VA)
+_    _(VB=VB)
+_    _(+9v=+9v)
+.ENDALIASES
+
+
+**** RESUMING Schematic1.cir ****
+.probe
+
+
+.END
+
+**** 12/28/24 18:59:57 *********** Evaluation PSpice (Nov 1999) **************
+
+ * C:\Users\OC\Desktop\electro\project\Schematic1.sch
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               D1N4002         X_U3.dx         X_U4.dx         
+          IS   14.110000E-09  800.000000E-18  800.000000E-18 
+           N    1.984                                        
+         ISR  100.000000E-12                                 
+         IKF   94.81                                         
+          BV  100.1                                          
+         IBV   10                                            
+          RS     .03389         1               1            
+          TT    4.761000E-06                                 
+         CJO   51.170000E-12                                 
+          VJ     .3905                                       
+           M     .2762                                       
+
+
+**** 12/28/24 18:59:57 *********** Evaluation PSpice (Nov 1999) **************
+
+ * C:\Users\OC\Desktop\electro\project\Schematic1.sch
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U3.qx         X_U4.qx         
+               NPN             NPN             
+          IS  800.000000E-18  800.000000E-18 
+          BF   93.75           93.75         
+          NF    1               1            
+          BR    1               1            
+          NR    1               1            
+          CN    2.42            2.42         
+           D     .87             .87         
+
+
+**** 12/28/24 18:59:57 *********** Evaluation PSpice (Nov 1999) **************
+
+ * C:\Users\OC\Desktop\electro\project\Schematic1.sch
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(   VA)    7.9713  (   VB)    3.6000  (   VC)    6.8563  (   VD)     .3863      
+
+(  +9v)    9.0000  (X_U3.6)   -1.5195 (X_U3.7)    8.8870 (X_U3.8)    8.8870     
+
+(X_U3.9)    0.0000 (X_U4.6)    1.5229 (X_U4.7)     .3867 (X_U4.8)     .3867     
+
+(X_U4.9)    0.0000 ($N_0001)     .7643                   ($N_0002)     .3826    
+
+(X_U3.10)    7.3309                   (X_U3.11)    9.0000                       
+
+(X_U3.12)    8.9193                   (X_U3.13)    7.3309                       
+
+(X_U3.14)    7.3591                   (X_U3.53)    8.0000                       
+
+(X_U3.54)    1.0000                   (X_U3.90)   40.6140                       
+
+(X_U3.91)   40.0000                   (X_U3.92)  -40.0000                       
+
+(X_U3.99)    4.5000                   (X_U4.10)    7.3309                       
+
+(X_U4.11)    8.9193                   (X_U4.12)    9.0000                       
+
+(X_U4.13)    7.3591                   (X_U4.14)    7.3309                       
+
+(X_U4.53)    8.0000                   (X_U4.54)    1.0000                       
+
+(X_U4.90)     .0083                   (X_U4.91)   40.0000                       
+
+(X_U4.92)  -40.0000                   (X_U4.99)    4.5000                   
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1        -3.636E-03
+    X_U3.vb     -1.520E-05
+    X_U3.vc      1.144E-12
+    X_U3.ve      5.857E-12
+    X_U3.vlim    4.061E-02
+    X_U3.vlp     1.611E-05
+    X_U3.vln    -8.062E-11
+    X_U4.vb      1.523E-05
+    X_U4.vc      7.615E-12
+    X_U4.ve     -1.615E-05
+    X_U4.vlim    8.320E-06
+    X_U4.vlp    -3.999E-11
+    X_U4.vln    -4.001E-11
+
+    TOTAL POWER DISSIPATION   3.21E-02  WATTS
+
+
+**** 12/28/24 18:59:57 *********** Evaluation PSpice (Nov 1999) **************
+
+ * C:\Users\OC\Desktop\electro\project\Schematic1.sch
+
+
+ ****     OPERATING POINT INFORMATION      TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+
+
+
+**** VOLTAGE-CONTROLLED CURRENT SOURCES
+
+
+NAME         X_U3.ga     X_U3.gcm    X_U4.ga     X_U4.gcm  
+I-SOURCE     1.521E-05   1.687E-08  -1.521E-05   1.687E-08
+
+
+**** VOLTAGE-CONTROLLED VOLTAGE SOURCES
+
+
+NAME         X_U3.egnd   X_U4.egnd 
+V-SOURCE     4.500E+00   4.500E+00
+I-SOURCE    -4.061E-02  -8.102E-06
+
+
+**** CURRENT-CONTROLLED CURRENT SOURCES
+
+
+NAME         X_U3.fb     X_U4.fb   
+I-SOURCE    -8.448E-02   4.112E-02
+
+
+**** CURRENT-CONTROLLED VOLTAGE SOURCES
+
+
+NAME         X_U3.hlim   X_U4.hlim 
+V-SOURCE     4.061E+01   8.320E-03
+I-SOURCE    -1.611E-05  -1.664E-14
+
+
+**** DIODES
+
+
+NAME         D_D2        D_D1        X_U3.dc     X_U3.de     X_U3.dlp  
+MODEL        D1N4002     D1N4002     X_U3.dx     X_U3.dx     X_U3.dx   
+ID           4.06E-02    2.45E-05   -1.14E-12   -5.86E-12    1.61E-05 
+VD           7.64E-01    3.83E-01   -1.14E+00   -5.86E+00    6.14E-01 
+REQ          1.26E+00    2.10E+03    1.00E+12    1.00E+12    1.61E+03 
+CAP          3.77E-06    2.35E-09    0.00E+00    0.00E+00    0.00E+00 
+
+NAME         X_U3.dln    X_U3.dp     X_U4.dc     X_U4.de     X_U4.dlp  
+MODEL        X_U3.dx     X_U3.dx     X_U4.dx     X_U4.dx     X_U4.dx   
+ID          -8.06E-11   -9.00E-12   -7.61E-12    1.62E-05   -4.00E-11 
+VD          -8.06E+01   -9.00E+00   -7.61E+00    6.14E-01   -4.00E+01 
+REQ          1.00E+12    1.00E+12    1.00E+12    1.60E+03    1.00E+12 
+CAP          0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+
+NAME         X_U4.dln    X_U4.dp   
+MODEL        X_U4.dx     X_U4.dx   
+ID          -4.00E-11   -9.00E-12 
+VD          -4.00E+01   -9.00E+00 
+REQ          1.00E+12    1.00E+12 
+CAP          0.00E+00    0.00E+00 
+
+
+**** BIPOLAR JUNCTION TRANSISTORS
+
+
+NAME         X_U3.q1     X_U3.q2     X_U4.q1     X_U4.q2   
+MODEL        X_U3.qx     X_U3.qx     X_U4.qx     X_U4.qx   
+IB          -5.44E-12    1.62E-07    1.62E-07   -5.44E-12 
+IC           7.07E-12    1.52E-05    1.52E-05    7.07E-12 
+VBE         -3.73E+00    6.12E-01    6.12E-01   -3.73E+00 
+VBC         -5.40E+00   -9.48E-01   -9.48E-01   -5.40E+00 
+VCE          1.67E+00    1.56E+00    1.56E+00    1.67E+00 
+BETADC      -1.30E+00    9.38E+01    9.38E+01   -1.30E+00 
+GM           0.00E+00    5.88E-04    5.88E-04    0.00E+00 
+RPI          9.38E+13    1.59E+05    1.59E+05    9.38E+13 
+RX           0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+RO           1.00E+12    1.00E+12    1.00E+12    1.00E+12 
+CBE          0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+CBC          0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+CJS          0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+BETAAC       0.00E+00    9.38E+01    9.38E+01    0.00E+00 
+CBX/CBX2     0.00E+00    0.00E+00    0.00E+00    0.00E+00 
+FT/FT2       0.00E+00    9.36E+15    9.36E+15    0.00E+00 
+
+
+
+          JOB CONCLUDED
+
+          TOTAL JOB TIME             .02
+

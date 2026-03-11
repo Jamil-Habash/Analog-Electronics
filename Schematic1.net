@@ -1,0 +1,16 @@
+* Schematics Netlist *
+
+
+
+R_R2         VC $N_0001  150  
+V_V1         +9v 0 9V
+R_R3         VD $N_0002  150  
+X_U3         VA VB +9v 0 VC uA741
+X_U4         VB VA +9v 0 VD uA741
+RT_R5         0 0 {(10K*(1-0.465))+.001}
+RB_R5        0 VA {(10K*0.465)+.001}
+D_D2         $N_0001 0 D1N4002 
+D_D1         $N_0002 0 D1N4002 
+R_R9         VA +9v  600  
+RT_R4         0 VB {(10K*(1-0.6))+.001}
+RB_R4        VB +9v {(10K*0.6)+.001}
